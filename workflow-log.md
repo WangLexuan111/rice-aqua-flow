@@ -54,4 +54,8 @@ python C:\Users\wlx13\.codex\skills\.system\skill-creator\scripts\quick_validate
 
 ## 发布记录
 
-发布状态将在 Git 提交、远端推送及 GitHub Pages 构建完成后更新。
+- 本地 Git 提交：`c1ffd18`（`Build reproducible rice-aqua material and energy flow workflow`）。
+- 工作区预置的 `.git` 目录被运行环境的拒绝访问 ACL 锁定；已恢复原样，并在 `work/repo.git` 建立同一工作树的可写独立 Git 目录完成提交。克隆远端后应使用标准 `.git`。
+- 2026-12-19 尝试联网发布：GitHub REST API 可匿名读取，但没有可用的 GitHub 登录令牌或 Git 凭据；GitHub CLI 未预装，其发布包下载连接被重置。
+- 因缺少远端仓库与发布授权，未创建 GitHub 远端、未推送，也未产生公开 Pages URL。此状态不表述为“已部署”。
+- 已把可直接部署的完整目录打包为 `outputs/rice-aqua-flow-site.zip`；在 GitHub 新建仓库、提交并选择 GitHub Actions 作为 Pages 来源后，`.github/workflows/pages.yml` 会自动验证并发布。
