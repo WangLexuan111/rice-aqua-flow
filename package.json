@@ -1,0 +1,17 @@
+{
+  "name": "rice-aqua-flow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reproducible material-flow and energy-flow workflow for rice-fish and rice-snail co-culture",
+  "scripts": {
+    "analyze": "node skills/rice-aqua-flow/scripts/run_pipeline.mjs --data data --site-data site/data --report site/assets/data.js --json outputs/analysis-results.json --markdown outputs/analysis-report.md",
+    "test": "node --test analysis/workflow.test.mjs",
+    "verify:site": "node analysis/verify-site.mjs",
+    "verify": "node --test analysis/workflow.test.mjs && node analysis/verify-site.mjs",
+    "verify:browser": "node analysis/browser-check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,5 @@
+mode,item_id,item,category,gross_fresh_kg,dm_fraction,recovery_fraction,n_pct_dm,p2o5_pct_dm,k2o_pct_dm,energy_mj_per_kg_dm,uncertainty_pct,data_status,note
+rice_fish,rf_straw_return,秸秆还田,straw_return,3740,0.85,1.00,0.65,0.22,2.00,17.06,0.12,assumption,教学参数：总稻草的 55% 留在本田块
+rice_fish,rf_bran_recycle,自产米糠饲用,bran_recycle,600,0.88,1.00,1.50,1.80,1.40,18.00,0.12,assumption,教学参数：自产稻谷加工米糠；已从带出稻谷中扣除
+rice_snail,rs_straw_return,秸秆还田,straw_return,3400,0.85,1.00,0.65,0.22,2.00,17.06,0.12,assumption,教学参数：总稻草的 50% 留在本田块
+rice_snail,rs_bran_recycle,自产米糠饲用,bran_recycle,700,0.88,1.00,1.50,1.80,1.40,18.00,0.12,assumption,教学参数：自产稻谷加工米糠；已从带出稻谷中扣除

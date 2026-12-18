@@ -1,0 +1,4 @@
+interface:
+  display_name: "稻渔物质与能量流分析"
+  short_description: "分析稻鱼/稻螺系统的投入产出、养分平衡、能量效率与循环率"
+  default_prompt: "使用 rice-aqua-flow 技能，对给定的稻鱼、稻螺或类似稻渔共作数据完成单位校验、物质流与能量流核算、不确定性分析、质量检查和可复现报告。"

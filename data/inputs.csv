@@ -1,0 +1,24 @@
+mode,item_id,item,category,quantity,unit,dm_fraction,n_pct_dm,p2o5_pct_dm,k2o_pct_dm,energy_mj_per_unit,uncertainty_pct,data_status,note
+rice_fish,rf_seed,水稻种子,rice_material,15,kg,0.88,1.10,0.40,0.50,15.0,0.10,assumption,教学参数：稻种含水率与单位质量能值
+rice_fish,rf_fry,鱼苗,aquatic_stock,18,kg,0.25,2.80,1.00,0.20,30.0,0.15,assumption,教学参数：鱼苗鲜重与培育能值
+rice_fish,rf_feed,配方鱼饲料,feed,720,kg,0.90,5.00,1.80,1.00,16.5,0.12,assumption,教学参数：不含自产米糠补饲部分
+rice_fish,rf_compost,商品有机肥,fertilizer,1200,kg,0.45,1.50,0.80,1.20,0.80,0.15,assumption,教学参数：商品有机肥干基养分
+rice_fish,rf_urea,尿素,fertilizer,90,kg,1.00,46.00,0.00,0.00,35.0,0.08,assumption,教学参数：氮按纯养分计
+rice_fish,rf_compound,复合肥,fertilizer,300,kg,1.00,15.00,15.00,15.00,18.0,0.10,assumption,教学参数：等比例复合肥
+rice_fish,rf_water,灌溉水,water,12000,m3,0.00,0.00,0.00,0.00,0.002,0.10,assumption,教学参数：仅供水微量能值；泵电单列
+rice_fish,rf_elec,泵灌与增氧用电,electricity,160,kWh,0.00,0.00,0.00,0.00,3.60,0.10,assumption,教学参数：电力按直接能值计
+rice_fish,rf_diesel,农机柴油,fuel,55,L,0.00,0.00,0.00,0.00,47.3,0.10,assumption,教学参数：柴油低位热值
+rice_fish,rf_labor,人工,labor,110,person_day,0.00,0.00,0.00,0.00,15.68,0.15,assumption,教学参数：每工日折 8 h 体力能
+rice_fish,rf_service,机械与服务,machinery,1,ha_service,0.00,0.00,0.00,0.00,650.0,0.15,assumption,教学参数：整地、插秧与收获服务能值
+rice_snail,rs_seed,水稻种子,rice_material,15,kg,0.88,1.10,0.40,0.50,15.0,0.10,assumption,教学参数：稻种含水率与单位质量能值
+rice_snail,rs_snail_seed,种螺,aquatic_stock,350,kg,0.22,3.00,1.10,0.20,4.0,0.15,assumption,教学参数：种螺鲜重与扩繁能值
+rice_snail,rs_feed,补充饲料,feed,480,kg,0.88,2.50,1.40,1.10,12.5,0.12,assumption,教学参数：不含自产米糠部分
+rice_snail,rs_compost,商品有机肥,fertilizer,1400,kg,0.45,1.50,0.80,1.20,0.80,0.15,assumption,教学参数：商品有机肥干基养分
+rice_snail,rs_urea,尿素,fertilizer,75,kg,1.00,46.00,0.00,0.00,35.0,0.08,assumption,教学参数：氮按纯养分计
+rice_snail,rs_compound,复合肥,fertilizer,260,kg,1.00,15.00,15.00,15.00,18.0,0.10,assumption,教学参数：等比例复合肥
+rice_snail,rs_shell,贝壳粉,soil_amendment,240,kg,0.98,0.00,0.00,0.00,1.00,0.15,assumption,教学参数：钙质调理材料；未参与 NPK 平衡
+rice_snail,rs_water,灌溉水,water,10000,m3,0.00,0.00,0.00,0.00,0.002,0.10,assumption,教学参数：仅供水微量能值；泵电单列
+rice_snail,rs_elec,泵灌与增氧用电,electricity,130,kWh,0.00,0.00,0.00,0.00,3.60,0.10,assumption,教学参数：电力按直接能值计
+rice_snail,rs_diesel,农机柴油,fuel,48,L,0.00,0.00,0.00,0.00,47.3,0.10,assumption,教学参数：柴油低位热值
+rice_snail,rs_labor,人工,labor,100,person_day,0.00,0.00,0.00,0.00,15.68,0.15,assumption,教学参数：每工日折 8 h 体力能
+rice_snail,rs_service,机械与服务,machinery,1,ha_service,0.00,0.00,0.00,0.00,620.0,0.15,assumption,教学参数：整地、插秧与收获服务能值

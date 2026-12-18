@@ -1,0 +1,41 @@
+{
+  "study_title": "稻鱼模式与稻螺模式的物质流和能量流比较",
+  "functional_unit": "1 hm²（公顷）稻田 · 一个稻作季 · 农场门",
+  "boundary": "统计进入农场生产台账的外部物料与能量，以及离开农场门的稻谷、秸秆和水产品。未带出田块的秸秆和自产米糠作为内部循环流单列，不重复计入外部投入。",
+  "allocation": "基准核算不进行产品间分配；按公顷结果为主。稻谷吨强度以带出农场的稻谷为分母，不含秸秆、鱼或螺。",
+  "simulation": {
+    "iterations": 5000,
+    "seed": 20261219,
+    "method": "独立截断正态乘子（0.5–1.6），仅用于逐行筛查"
+  },
+  "energy_rules": {
+    "include_labor": true,
+    "include_machinery_services": true,
+    "include_solar_radiation": false,
+    "output_includes_internal_recycling": true,
+    "note": "输出生物质能包括带出产品与内部回收的秸秆/米糠。未把太阳辐射放入投入分母，因此 EROI 是“已计外部投入的能值回报”，不是热力学效率。"
+  },
+  "interpretation_limits": [
+    "表观养分盈余不是实测径流、淋溶、挥发或温室气体排放。",
+    "内部循环率是干物质通过量比例，不是生态服务价值评分。",
+    "EROI 的区间来自参数筛查，不是农场总体统计置信区间。",
+    "本示范集不能替代当地实测，也不能支持模式优劣的政策结论。"
+  ],
+  "method_references": [
+    {
+      "id": "IPCC2006",
+      "citation": "IPCC. 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 4: Agriculture, Forestry and Other Land Use.",
+      "use": "提醒农业氮平衡与排放核算需要土壤、气候和管理活动数据；本项目不据此直接计算排放。"
+    },
+    {
+      "id": "FAO2022",
+      "citation": "FAO. 2022. The State of World Fisheries and Aquaculture 2022: Towards Blue Transformation. Rome, FAO.",
+      "use": "水产食品系统投入产出与可持续性评价需同时报告产量、资源投入和系统边界。"
+    },
+    {
+      "id": "Pretty2014",
+      "citation": "Pretty, J. & Bharucha, Z. P. 2014. Sustainable intensification in agricultural systems. Annals of Botany 114(8): 1571–1596.",
+      "use": "支持同时考察产量、资源效率和系统权衡，而不以单一指标排序。"
+    }
+  ]
+}

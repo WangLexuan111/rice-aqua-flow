@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="稻鱼模式与稻螺模式的物质流循环和能量流循环交互式科研报告：边界、公式、可下载数据、不确定性与可复现工作流。">
+  <meta name="theme-color" content="#133f3a">
+  <title>稻鱼 × 稻螺｜物质流与能量流交互报告</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23133f3a'/%3E%3Cpath d='M12 36c10-2 16-7 20-17 7 13 13 19 22 20-8 10-17 13-25 12-7 0-12-5-17-15Z' fill='%23e6b85c'/%3E%3Ccircle cx='31' cy='35' r='3' fill='%23133f3a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="返回页首">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44"><path d="M7 23.5C14.5 22 19.2 18.2 22 11c5 9.2 9.5 13.4 16 14.3-5.6 7.5-12 9.8-18.3 9-5-.6-8.6-4.1-12.7-10.8Z"/><circle cx="22" cy="23" r="2.2"/><path d="M8 37c8-2.4 18-2.4 28 0" class="brand-wave"/></svg>
+      </span>
+      <span><strong>稻渔流分析</strong><small>Rice–Aqua Flow</small></span>
+    </a>
+    <nav aria-label="章节导航">
+      <a href="#overview">总览</a>
+      <a href="#scenario">情景</a>
+      <a href="#energy">能量</a>
+      <a href="#materials">物质</a>
+      <a href="#explorer">数据</a>
+      <a href="#methods">方法</a>
+    </nav>
+    <span class="header-tag">AI4S · 2026</span>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span>可复现科研工作流 · 物质流 / 能量流</p>
+        <h1>一亩稻田里的<br><em>两条循环</em></h1>
+        <p class="hero-lead">把稻鱼与稻螺共作放进同一张台账：外部投入、带出产品与田内循环各归其位，再用能量回报、养分平衡和不确定性共同判断，而不是只比较一个产量或一个总分。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#overview">查看分析结果</a>
+          <a class="button button-quiet" href="#explorer">浏览原始数据 <span aria-hidden="true">↘</span></a>
+        </div>
+        <dl class="hero-facts">
+          <div><dt>主功能单位</dt><dd>1 hm² / 稻季</dd></div>
+          <div><dt>系统边界</dt><dd>农场门</dd></div>
+          <div><dt>基准模式</dt><dd>稻鱼 · 稻螺</dd></div>
+        </dl>
+      </div>
+      <div class="hero-visual" aria-label="稻鱼与稻螺循环系统示意">
+        <svg viewBox="0 0 600 520" role="img" aria-labelledby="hero-map-title hero-map-desc">
+          <title id="hero-map-title">稻田物质与能量循环示意</title>
+          <desc id="hero-map-desc">外部投入进入稻田系统，形成稻谷、水产品和秸秆；部分秸秆和米糠返回系统内部。</desc>
+          <defs>
+            <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#245c55"/>
+              <stop offset="1" stop-color="#0f3431"/>
+            </linearGradient>
+            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#082522" flood-opacity=".22"/>
+            </filter>
+          </defs>
+          <circle cx="300" cy="260" r="222" fill="#e8d5aa" opacity=".55"/>
+          <circle cx="300" cy="260" r="190" fill="url(#waterGrad)" filter="url(#softShadow)"/>
+          <g fill="none" stroke="#9bc6b8" stroke-width="1.5" opacity=".25">
+            <ellipse cx="300" cy="260" rx="160" ry="112"/>
+            <ellipse cx="300" cy="260" rx="132" ry="88"/>
+            <ellipse cx="300" cy="260" rx="104" ry="65"/>
+          </g>
+          <g class="hero-rice" stroke="#f4d581" stroke-width="3" stroke-linecap="round" fill="none">
+            <path d="M230 314c-8-42-1-74 24-105"/>
+            <path d="M254 209c-12 14-20 20-34 24M252 222c10-11 22-16 38-18M244 241c-12 5-21 6-36 4M239 264c12-5 25-6 39-3"/>
+            <path d="M360 314c8-42 1-74-24-105"/>
+            <path d="M336 209c12 14 20 20 34 24M338 222c-10-11-22-16-38-18M346 241c12 5 21 6 36 4M351 264c-12-5-25-6-39-3"/>
+          </g>
+          <g class="hero-water-life">
+            <path d="M258 297c28-22 62-22 92-2-25 19-64 25-92 2Z" fill="#f2b66d"/>
+            <path d="M350 295l24-18v37l-24-18Z" fill="#e69455"/>
+            <circle cx="275" cy="294" r="3.5" fill="#123a36"/>
+            <path d="M300 340c18-13 36-13 54 0-18 12-36 12-54 0Z" fill="#d6e6d5" opacity=".92"/>
+            <path d="M300 340c-13 4-17 16-17 29M354 340c13 4 17 16 17 29" fill="none" stroke="#d6e6d5" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="288" cy="358" r="13" fill="none" stroke="#e7cf8e" stroke-width="3"/>
+            <path d="M282 358h12M288 352v12" stroke="#e7cf8e" stroke-width="2"/>
+          </g>
+          <g class="hero-labels">
+            <g transform="translate(12 96)">
+              <rect width="142" height="62" rx="14" fill="#fffaf0"/>
+              <circle cx="22" cy="23" r="5" fill="#d98955"/>
+              <text x="36" y="27">外部投入</text>
+              <text class="sub" x="16" y="47">种苗 · 饲料 · 肥能</text>
+            </g>
+            <g transform="translate(455 208)">
+              <rect width="134" height="62" rx="14" fill="#fffaf0"/>
+              <circle cx="22" cy="23" r="5" fill="#2f7d70"/>
+              <text x="36" y="27">带出产品</text>
+              <text class="sub" x="16" y="47">稻谷 · 鱼 / 螺 · 秸秆</text>
+            </g>
+            <g transform="translate(205 422)">
+              <rect width="190" height="62" rx="14" fill="#fffaf0"/>
+              <circle cx="22" cy="23" r="5" fill="#d2a43a"/>
+              <path d="M18 19c8 10 14 11 23 2" fill="none" stroke="#2f7d70" stroke-width="2.5"/>
+              <text x="36" y="27">田内循环</text>
+              <text class="sub" x="16" y="47">秸秆还田 · 米糠饲用</text>
+            </g>
+          </g>
+          <g fill="none" stroke="#bb8956" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 8">
+            <path d="M155 132c45 12 77 38 96 74"/>
+            <path d="M438 240c-25 4-49 10-70 20"/>
+            <path d="M380 414c-42-28-67-53-83-82"/>
+          </g>
+          <g fill="#bb8956">
+            <path d="M249 201l10 4-8 8Z"/><path d="M371 257l-10-6 10-6Z"/><path d="M300 337l-6-10 12 1Z"/>
+          </g>
+        </svg>
+        <div class="visual-caption"><span>图 1</span> 同一田块既是生产单元，也是物质回流单元。</div>
+      </div>
+    </section>
+
+    <div class="demo-banner" role="note" id="demo-banner">
+      <span class="banner-icon" aria-hidden="true">!</span>
+      <div><strong>教学示范数据</strong><span id="demo-banner-copy">正在载入数据状态…</span></div>
+    </div>
+
+    <section class="section" id="overview">
+      <div class="section-heading">
+        <div><span class="section-index">01</span><p class="eyebrow">结果总览</p><h2>先看权衡，再谈高低</h2></div>
+        <p>四项指标分别描述外部能值回报、稻谷生产能耗、氮素台账差额和田内干物质循环。它们没有合成一个“可持续总分”。</p>
+      </div>
+      <div class="mode-switch" role="group" aria-label="选择重点模式">
+        <button type="button" data-mode="rice_fish" aria-pressed="true"><span class="mode-dot fish"></span>稻鱼模式</button>
+        <button type="button" data-mode="rice_snail" aria-pressed="false"><span class="mode-dot snail"></span>稻螺模式</button>
+        <span class="mode-hint">选择后影响能量、敏感性与情景实验</span>
+      </div>
+      <div class="metric-grid" id="metric-grid" aria-live="polite"></div>
+      <div class="insight-strip">
+        <div class="insight-label">一句话解读</div>
+        <p id="overview-insight"></p>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="scenario">
+      <div class="section-heading">
+        <div><span class="section-index">02</span><p class="eyebrow">交互情景实验</p><h2>如果把三个旋钮转动 20%</h2></div>
+        <p>这是一个透明的台账重算器：只改变对应条目的数量。它不模拟病害、密度制约或市场反馈，适合检查方向与核算弹性。</p>
+      </div>
+      <div class="scenario-shell">
+        <div class="scenario-controls">
+          <div class="scenario-head">
+            <div><span>当前模式</span><strong id="scenario-mode-name">稻鱼模式</strong></div>
+            <button class="text-button" type="button" id="scenario-reset">恢复基准</button>
+          </div>
+          <div class="range-field">
+            <label for="range-aquatic"><span>水产品产量</span><output id="out-aquatic">0%</output></label>
+            <input id="range-aquatic" type="range" min="-20" max="20" value="0" step="1" data-scenario="aquatic">
+            <div class="range-scale"><span>−20%</span><span>基准</span><span>+20%</span></div>
+          </div>
+          <div class="range-field">
+            <label for="range-feed"><span>饲料用量</span><output id="out-feed">0%</output></label>
+            <input id="range-feed" type="range" min="-20" max="20" value="0" step="1" data-scenario="feed">
+            <div class="range-scale"><span>−20%</span><span>基准</span><span>+20%</span></div>
+          </div>
+          <div class="range-field">
+            <label for="range-fertilizer"><span>肥料用量</span><output id="out-fertilizer">0%</output></label>
+            <input id="range-fertilizer" type="range" min="-20" max="20" value="0" step="1" data-scenario="fertilizer">
+            <div class="range-scale"><span>−20%</span><span>基准</span><span>+20%</span></div>
+          </div>
+          <p class="control-note">“有机肥 + 尿素 + 复合肥”共同随肥料旋钮变化；米糠等内部循环流保持不变。</p>
+        </div>
+        <div class="scenario-results" aria-live="polite">
+          <div class="scenario-kpi"><span>EROI</span><strong id="sc-eroi">—</strong><small id="sc-eroi-delta">基准 0.00</small></div>
+          <div class="scenario-kpi"><span>表观氮盈余</span><strong id="sc-nsurplus">—</strong><small id="sc-nsurplus-delta">基准 0.0 kg N</small></div>
+          <div class="scenario-kpi"><span>氮输出效率</span><strong id="sc-nue">—</strong><small id="sc-nue-delta">基准 0.0 个百分点</small></div>
+          <div class="scenario-kpi"><span>内部循环率</span><strong id="sc-circularity">—</strong><small id="sc-circularity-delta">基准 0.0 个百分点</small></div>
+          <div class="scenario-explanation" id="scenario-explanation"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="energy">
+      <div class="section-heading">
+        <div><span class="section-index">03</span><p class="eyebrow">能量流循环</p><h2>回报从哪里来，又卡在哪里</h2></div>
+        <p id="energy-mode-note">当前展示稻鱼模式。左侧是外部投入能结构，右侧比较投入与生物质产出；两侧不是桑基守恒图。</p>
+      </div>
+      <div class="energy-grid">
+        <article class="chart-card">
+          <div class="card-title"><div><span>投入结构</span><h3>外部能量都去了哪里</h3></div><span class="unit-chip">MJ / hm²</span></div>
+          <div id="input-energy-stack" class="stack-chart" aria-label="外部投入能构成"></div>
+          <div id="input-energy-list" class="bar-list"></div>
+        </article>
+        <article class="chart-card">
+          <div class="card-title"><div><span>能量台账</span><h3>投入与产出不在同一数量级</h3></div><span class="unit-chip">MJ / hm²</span></div>
+          <div id="energy-ledger" class="ledger-chart"></div>
+          <div class="ledger-note">
+            <strong>为什么输出远大于外部投入？</strong>
+            <p>生物质能主要由未计入投入分母的太阳辐射驱动。EROI 只回答“每 1 MJ 已计外部投入带来多少 MJ 收获生物质能”，不是热力学效率。</p>
+          </div>
+          <div class="uncertainty-row" id="eroi-uncertainty"></div>
+        </article>
+      </div>
+      <article class="chart-card sensitivity-card">
+        <div class="card-title"><div><span>±20% 单项敏感性</span><h3>哪个台账条目最能撬动 EROI</h3></div><span class="unit-chip">EROI 变化范围</span></div>
+        <div class="sensitivity-head"><span>条目</span><span class="sens-range-label">低值 · 基准 · 高值</span><span>摆动</span></div>
+        <div id="sensitivity-list" class="sensitivity-list"></div>
+        <p class="chart-foot">输入项增加时 EROI 下降；输出或内部循环项增加时 EROI 上升。条形只表示核算敏感性，不代表因果重要性。</p>
+      </article>
+    </section>
+
+    <section class="section section-dark" id="materials">
+      <div class="section-heading light">
+        <div><span class="section-index">04</span><p class="eyebrow">物质流循环</p><h2>养分留在台账里，<br>还是离开田块</h2></div>
+        <p>左栏并列输入与带出产品的 NPK；下方圆环表示内部回收干物质占“外部投入 + 内部回收”的比例。盈余是差额，不是实测排放。</p>
+      </div>
+      <div class="materials-grid" id="nutrient-grid"></div>
+      <div class="circularity-grid" id="circularity-grid"></div>
+      <div class="material-ledger" id="material-ledger"></div>
+    </section>
+
+    <section class="section" id="explorer">
+      <div class="section-heading">
+        <div><span class="section-index">05</span><p class="eyebrow">数据浏览器</p><h2>每个结果都能追到一行输入</h2></div>
+        <p>三张台账保持分离：外部投入、带出产品和田内循环。切换表格、筛选模式，或直接下载与网页计算完全相同的 CSV。</p>
+      </div>
+      <div class="data-shell">
+        <div class="data-toolbar">
+          <div class="tab-list" role="tablist" aria-label="数据表">
+            <button type="button" role="tab" aria-selected="true" data-table="inputs">外部投入</button>
+            <button type="button" role="tab" aria-selected="false" data-table="outputs">带出产品</button>
+            <button type="button" role="tab" aria-selected="false" data-table="recycling">内部循环</button>
+          </div>
+          <div class="data-actions">
+            <label for="table-mode">模式</label>
+            <select id="table-mode">
+              <option value="all">全部模式</option>
+              <option value="rice_fish">稻鱼模式</option>
+              <option value="rice_snail">稻螺模式</option>
+            </select>
+            <a class="button button-small" id="download-csv" href="data/inputs.csv" download>下载 CSV</a>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table" id="data-table">
+            <thead id="data-table-head"></thead>
+            <tbody id="data-table-body"></tbody>
+          </table>
+        </div>
+        <p class="table-caption" id="table-caption"></p>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="methods">
+      <div class="section-heading">
+        <div><span class="section-index">06</span><p class="eyebrow">方法、质控与边界</p><h2>公式写在明处，限制不藏在脚注</h2></div>
+        <p>同一份机器可读结果同时驱动网页、图表和 Markdown 报告。任何指标都能回到方程、分母和边界定义。</p>
+      </div>
+      <div class="method-grid">
+        <article class="formula-card"><span>01 · 氮输出效率</span><div><b>NUE</b> = 带出产品氮 ÷ 外部投入氮 × 100%</div><p>带出产品包括稻谷、带出稻草与鱼/螺；内部还田和米糠不重复算作外部投入。</p></article>
+        <article class="formula-card"><span>02 · 表观盈余</span><div><b>S<sub>N</sub></b> = 外部氮投入 − 带出产品氮</div><p>差额混合了土壤变化、真实损失、未记投入和系数误差，不能直接叫“污染量”。</p></article>
+        <article class="formula-card"><span>03 · 能值回报</span><div><b>EROI</b> = 总输出生物质能 ÷ 外部投入能</div><p>输出含内部回收的秸秆与米糠；太阳辐射不在投入分母中。</p></article>
+        <article class="formula-card"><span>04 · 内部循环率</span><div><b>C</b> = 回收干物质 ÷ (外部投入干物质 + 回收干物质) × 100%</div><p>这是干物质通过量比例，不代表生态服务价值，也不衡量养分质量。</p></article>
+      </div>
+      <div class="qa-layout">
+        <article class="qa-card">
+          <div class="card-title"><div><span>自动质量检查</span><h3>流水线输出</h3></div><span class="status-pass" id="qa-status">PASS</span></div>
+          <div id="qa-list" class="qa-list"></div>
+        </article>
+        <article class="limits-card">
+          <span class="card-kicker">解释边界</span>
+          <h3>这份结果没有回答什么</h3>
+          <ul id="limits-list"></ul>
+        </article>
+      </div>
+      <div class="uncertainty-card">
+        <div><span class="card-kicker">参数筛查</span><h3>区间怎样得到</h3></div>
+        <p>每个台账条目按自身相对标准差独立扰动，使用固定种子进行 5,000 次截断正态抽样，报告 2.5%—97.5% 分位。它用于比较核算稳健性，不是农场总体置信区间，也没有模拟参数相关性。</p>
+      </div>
+    </section>
+
+    <section class="section" id="reproduce">
+      <div class="section-heading">
+        <div><span class="section-index">07</span><p class="eyebrow">复现与公开材料</p><h2>从一张表到一座网页</h2></div>
+        <p>仓库保留自定义 SKILL、零依赖分析引擎、测试、示例数据、工作流日志和静态站点；GitHub Pages 只发布静态文件。</p>
+      </div>
+      <div class="reproduce-grid">
+        <article class="repo-card">
+          <span class="card-kicker">一条命令复算</span>
+          <h3>零依赖 Node.js 流水线</h3>
+          <pre><code>node skills/rice-aqua-flow/scripts/run_pipeline.mjs \
+  --data data \
+  --site-data site/data \
+  --report site/assets/data.js \
+  --json outputs/analysis-results.json \
+  --markdown outputs/analysis-report.md</code></pre>
+          <div class="download-row">
+            <a href="data/analysis-report.md">Markdown 报告</a>
+            <a href="data/report-data.json">结果 JSON</a>
+            <a href="reproducibility/SKILL.md">自建 SKILL</a>
+            <a href="reproducibility/flow-core.mjs">分析核心</a>
+          </div>
+        </article>
+        <article class="structure-card">
+          <span class="card-kicker">仓库结构</span>
+          <div class="file-tree" aria-label="项目目录结构">
+            <div><b>skills/rice-aqua-flow/</b><span>SKILL + 方法规范 + 分析引擎</span></div>
+            <div><b>data/</b><span>三张台账 + 假设 + 元数据</span></div>
+            <div><b>analysis/</b><span>行为测试与站点校验</span></div>
+            <div><b>site/</b><span>离线可用交互报告</span></div>
+            <div><b>outputs/</b><span>结果 JSON + Markdown 报告</span></div>
+            <div><b>.github/workflows/</b><span>Pages 自动部署</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="sources-card">
+        <div><span class="card-kicker">方法参考</span><h3>参考不是参数免检证</h3><p>下列文献仅支撑核算框架和边界意识。转换系数需匹配当地原料、水分、供应链和统计口径后才能替换示范值。</p></div>
+        <div id="source-list" class="source-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><span class="brand-mark small" aria-hidden="true">稻</span><div><strong>稻渔流分析</strong><span>物质流 × 能量流 × 可复现网页</span></div></div>
+    <p>教学示范项目 · 全部场景值均带 <code>assumption</code> 标记 · 最后构建 <span id="build-date">—</span></p>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

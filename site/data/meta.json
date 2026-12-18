@@ -1,0 +1,9 @@
+{
+  "dataset_id": "rice-aqua-flow-demo-2026.12",
+  "version": "1.0.0",
+  "dataset_status": "illustrative_demonstration",
+  "title": "稻鱼与稻螺共作物质流—能量流示范数据集",
+  "created": "2026-12-19",
+  "provenance": "为展示可复现工作流而构造的双模式教学示范数据；量级参考常见稻渔共作管理范围，但全部条目均标记为 assumption，不是某一试验站的实测记录。",
+  "reuse_rule": "只能用于工作流演示、代码测试与教学。不得据此对真实农场、区域、政策或环境影响作统计外推。"
+}

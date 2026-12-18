@@ -1,0 +1,7 @@
+mode,item_id,item,category,quantity,unit,dm_fraction,n_pct_dm,p2o5_pct_dm,k2o_pct_dm,energy_mj_per_kg_dm,uncertainty_pct,data_status,note
+rice_fish,rf_rice_out,带出农场稻谷,exported_rice,6200,kg,0.86,1.10,0.40,0.30,17.67,0.08,assumption,教学参数：与 600 kg 自产米糠合计 6800 kg 稻谷当量
+rice_fish,rf_straw_out,带出农场稻草,exported_straw,3060,kg,0.85,0.65,0.22,2.00,17.06,0.12,assumption,教学参数：总稻草 6800 kg 的 45%
+rice_fish,rf_fish_out,成鱼,aquatic_product,760,kg,0.26,2.80,1.00,0.20,24.62,0.10,assumption,教学参数：鲜重、可食/整鱼口径一致
+rice_snail,rs_rice_out,带出农场稻谷,exported_rice,6100,kg,0.86,1.10,0.40,0.30,17.67,0.08,assumption,教学参数：与 700 kg 自产米糠合计 6800 kg 稻谷当量
+rice_snail,rs_straw_out,带出农场稻草,exported_straw,3400,kg,0.85,0.65,0.22,2.00,17.06,0.12,assumption,教学参数：总稻草 6800 kg 的 50%
+rice_snail,rs_snail_out,成螺,aquatic_product,1450,kg,0.22,3.10,1.20,0.20,23.00,0.10,assumption,教学参数：鲜重、可食/整螺口径一致
