@@ -1,34 +1,35 @@
 # GitHub Pages 部署状态
 
-## 已完成
+## 已上线
 
-- 静态报告站点位于 `site/`，可完全离线打开。
-- 8 项分析行为测试通过。
-- 静态站点校验通过：所需文件、本地引用和数据一致性。
-- Microsoft Edge 浏览器校验通过：1440、390、320 px，以及模式切换、情景重算、恢复基准和数据表切换。
-- GitHub Pages 工作流位于 `.github/workflows/pages.yml`，发布前会再次执行测试和静态校验。
-- 本站点压缩包：`outputs/rice-aqua-flow-site.zip`。
+- **在线交互报告：** https://wanglexuan111.github.io/rice-aqua-flow/
+- **GitHub 仓库：** https://github.com/WangLexuan111/rice-aqua-flow
+- **仓库可见性：** Public
+- **发布分支：** `main`
+- **Pages 来源：** GitHub Actions
+- **部署工作流：** `Verify and deploy GitHub Pages`
+- **首次部署结果：** `completed / success`
+- **站点分发副本：** `outputs/rice-aqua-flow-site.zip`
 
-## 尚未完成
+## 线上检查
 
-本环境没有 GitHub 账户登录凭据，因此无法创建远端仓库、推送提交或启用 Pages。站点已准备好，但**没有公开的 Pages URL**，不应记录为已上线。
+- 主页返回 HTTP 200，标题为“稻鱼 × 稻螺｜物质流与能量流交互报告”。
+- `assets/app.js` 返回 HTTP 200，内容类型为 JavaScript。
+- `data/inputs.csv` 返回 HTTP 200，可在线下载。
+- `reproducibility/SKILL.md` 返回 HTTP 200，自建技能可在线查看。
+- GitHub Pages 工作流已在发布前通过 Node 行为测试和离线站点静态校验。
 
-## 两种完成发布的方法
+## 更新方式
 
-### 方法 A：通过 GitHub Actions 发布完整仓库
+向 `main` 分支推送新提交会重新运行验证与部署工作流。流水线重新计算可使用：
 
-1. 在 GitHub 新建公开仓库，例如 `rice-aqua-flow`。
-2. 将本项目提交并推送到该仓库的 `main` 分支。
-3. 打开 **Settings → Pages → Build and deployment**，把 **Source** 设为 **GitHub Actions**。
-4. 推送后等待 `Verify and deploy GitHub Pages` 工作流完成，网址通常为：
-
-   `https://<你的用户名>.github.io/rice-aqua-flow/`
-
-### 方法 B：只发布压缩包中的站点
-
-1. 在 GitHub 新建仓库。
-2. 解压 `outputs/rice-aqua-flow-site.zip`，把其中所有内容放在仓库根目录。
-3. 打开 **Settings → Pages**，选择 **Deploy from a branch**，分支选 `main`、目录选 `/ (root)`。
-4. 保存后等待 Pages 构建。
-
-方法 A 会同时公开技能、源数据、代码、测试和工作流日志；方法 B 更快，但只公开静态报告。
+```powershell
+node skills/rice-aqua-flow/scripts/run_pipeline.mjs `
+  --data data `
+  --site-data site/data `
+  --report site/assets/data.js `
+  --json outputs/analysis-results.json `
+  --markdown outputs/analysis-report.md
+node --test analysis/workflow.test.mjs
+node analysis/verify-site.mjs
+```

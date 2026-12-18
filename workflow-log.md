@@ -54,8 +54,11 @@ python C:\Users\wlx13\.codex\skills\.system\skill-creator\scripts\quick_validate
 
 ## 发布记录
 
-- 本地 Git 提交：`c1ffd18`（`Build reproducible rice-aqua material and energy flow workflow`）。
-- 工作区预置的 `.git` 目录被运行环境的拒绝访问 ACL 锁定；已恢复原样，并在 `work/repo.git` 建立同一工作树的可写独立 Git 目录完成提交。克隆远端后应使用标准 `.git`。
-- 2026-12-19 尝试联网发布：GitHub REST API 可匿名读取，但没有可用的 GitHub 登录令牌或 Git 凭据；GitHub CLI 未预装，其发布包下载连接被重置。
-- 因缺少远端仓库与发布授权，未创建 GitHub 远端、未推送，也未产生公开 Pages URL。此状态不表述为“已部署”。
-- 已把可直接部署的完整目录打包为 `outputs/rice-aqua-flow-site.zip`；在 GitHub 新建仓库、提交并选择 GitHub Actions 作为 Pages 来源后，`.github/workflows/pages.yml` 会自动验证并发布。
+- GitHub 仓库：`https://github.com/WangLexuan111/rice-aqua-flow`，公开仓库，默认分支 `main`。
+- 在线报告：`https://wanglexuan111.github.io/rice-aqua-flow/`。
+- Pages 来源：GitHub Actions（`build_type=workflow`）。
+- 部署工作流运行 `50341939565`：状态 `completed`，结论 `success`。
+- 线上资源检查：主页、`assets/app.js`、`data/inputs.csv`、`reproducibility/SKILL.md` 均返回 HTTP 200；主页标题与交互挂载点存在。
+- 本地 Git 提交包括 `c1ffd18`、`7f131e6`、`f963326`；最终文档提交会随后推送并重新触发 Pages 验证与部署。
+- 工作区预置的只读 `.git` 不改写；本次使用 `work/repo.git` 记录提交并推送到 GitHub 的标准远端仓库。
+- `outputs/rice-aqua-flow-site.zip` 保留为可离线分发的静态站点副本。
